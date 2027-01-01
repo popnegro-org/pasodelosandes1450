@@ -6,7 +6,7 @@
 <script>
 const gallery = document.getElementById('gal');
 if (gallery) {
- const move = (direction) => { const first = gallery.querySelector('figure'); if (!first) return; const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; gallery.scrollBy({ left: direction * (first.getBoundingClientRect().width + 14), behavior: reduced ? 'auto' : 'smooth' }); };
+ const move = (direction: number) => { const first = gallery.querySelector('figure'); if (!first) return; const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; gallery.scrollBy({ left: direction * (first.getBoundingClientRect().width + 14), behavior: reduced ? 'auto' : 'smooth' }); };
  document.getElementById('prev')?.addEventListener('click', () => move(-1));
  document.getElementById('next')?.addEventListener('click', () => move(1));
  gallery.addEventListener('keydown', (event) => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1); } });
