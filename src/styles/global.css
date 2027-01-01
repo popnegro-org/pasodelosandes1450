@@ -61,3 +61,35 @@ h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.0
 .loc .note{font-size:12px;color:var(--soft);margin-top:14px}
 @media(max-width:820px){.loc .location-wrap{grid-template-columns:1fr}.location-intro{position:static}.map-frame{aspect-ratio:16/9}}
 @media(max-width:520px){.loc .dist{grid-template-columns:1fr}.map-heading{align-items:center}.map-frame{aspect-ratio:4/3}.loc .dist li>a{min-height:62px}}
+
+
+/* Nearby places: single-column, icon-led directory below the location map. */
+.loc .location-wrap{grid-template-columns:minmax(0,1fr);gap:30px}
+.location-intro{position:static;max-width:850px}
+.location-map{width:100%}
+.map-heading{align-items:center}
+.map-description{margin:8px 0 0;color:var(--soft);font-size:15px}
+.nearby-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:26px 0 8px}
+.nearby-heading h3{margin:0}
+.nearby-heading>span{font-size:13px;color:var(--soft)}
+.loc .dist{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0;padding:0;list-style:none}
+.loc .dist li{border-bottom:1px solid rgba(35,64,43,.13)}
+.loc .dist li>a{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 10px;min-height:62px;text-decoration:none;color:inherit;border-radius:10px}
+.loc .dist li>a:hover{background:rgba(35,64,43,.055)}
+.loc .place-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#fff;font-size:20px}
+.loc .place-copy{display:flex;flex-direction:column;gap:1px;min-width:0}
+.loc .place-copy .t{font-weight:700}
+.loc .place-copy small{font-size:13px;color:var(--soft)}
+.loc .dist .d{color:var(--vine);font-size:14px;font-weight:700;white-space:nowrap}
+.loc .dist .bar{display:none}
+.loc .note{margin-top:16px}
+@media(max-width:520px){
+  .map-heading{align-items:flex-start;flex-direction:column}
+  .map-pin-label{align-self:flex-start}
+  .nearby-heading{align-items:flex-start;flex-direction:column;gap:2px}
+  .loc .dist li>a{grid-template-columns:38px minmax(0,1fr) auto;gap:9px;padding:11px 4px}
+  .loc .place-icon{width:34px;height:34px;font-size:18px}
+  .loc .place-copy .t{font-size:15px}
+  .loc .place-copy small{font-size:12px}
+  .loc .dist .d{font-size:12px}
+}
