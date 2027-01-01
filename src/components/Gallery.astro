@@ -1,0 +1,14 @@
+<section class="band" id="fotos"><div class="wrap">
+<div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap"><h2 id="gallery-title" style="margin:0">Así se vive en Paso de los Andes</h2><div class="galnav"><button type="button" aria-label="Foto anterior" id="prev">&lsaquo;</button><button type="button" aria-label="Foto siguiente" id="next">&rsaquo;</button></div></div>
+<div aria-labelledby="gallery-title" role="region" class="gal" id="gal" tabindex="0">
+<figure><img src="/images/parrilla.jpg" alt="La parrilla" loading="lazy" decoding="async"/><figcaption>La parrilla</figcaption></figure><figure><img src="/images/mate_jardin.jpg" alt="Mates en el jardín" loading="lazy" decoding="async"/><figcaption>Mates en el jardín</figcaption></figure><figure><img src="/images/mesa_noche.jpg" alt="Comedor del departamento" loading="lazy" decoding="async"/><figcaption>Comedor del departamento</figcaption></figure><figure><img src="/images/estudio_mesa.jpg" alt="Estudio con kitchenette" loading="lazy" decoding="async"/><figcaption>Estudio con kitchenette</figcaption></figure><figure><img src="/images/mesa_vino.jpg" alt="Mesa lista para un buen vino" loading="lazy" decoding="async"/><figcaption>Mesa lista para un buen vino</figcaption></figure><figure><img src="/images/pared_piedra.jpg" alt="Rincón del jardín" loading="lazy" decoding="async"/><figcaption>Rincón del jardín</figcaption></figure><figure><img src="/images/parral.jpg" alt="Patio bajo el parral" loading="lazy" decoding="async"/><figcaption>Patio bajo el parral</figcaption></figure><figure><img src="/images/noche.jpg" alt="El jardín de noche" loading="lazy" decoding="async"/><figcaption>El jardín de noche</figcaption></figure><figure><img src="/images/living.jpg" alt="Living con cocina y comedor" loading="lazy" decoding="async"/><figcaption>Living con cocina y comedor</figcaption></figure><figure><img src="/images/dormitorio.jpg" alt="Dormitorio del departamento" loading="lazy" decoding="async"/><figcaption>Dormitorio del departamento</figcaption></figure>
+</div></div></section>
+<script>
+const gallery = document.getElementById('gal');
+if (gallery) {
+ const move = (direction) => { const first = gallery.querySelector('figure'); if (!first) return; const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; gallery.scrollBy({ left: direction * (first.getBoundingClientRect().width + 14), behavior: reduced ? 'auto' : 'smooth' }); };
+ document.getElementById('prev')?.addEventListener('click', () => move(-1));
+ document.getElementById('next')?.addEventListener('click', () => move(1));
+ gallery.addEventListener('keydown', (event) => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1); } });
+}
+</script>
