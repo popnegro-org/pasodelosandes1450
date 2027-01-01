@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Accommodation from '../components/Accommodation.astro';
+import Location from '../components/Location.astro';
+import Zaldivar from '../components/Zaldivar.astro';
+import Gallery from '../components/Gallery.astro';
+import Reviews from '../components/Reviews.astro';
+import HouseRules from '../components/HouseRules.astro';
+import International from '../components/International.astro';
+import Contact from '../components/Contact.astro';
+---
+<BaseLayout>
+  <Header />
+  <main id="contenido">
+    <Hero /><Accommodation /><Location /><Zaldivar /><Gallery /><Reviews /><HouseRules /><International />
+  </main>
+  <Contact />
+</BaseLayout>
