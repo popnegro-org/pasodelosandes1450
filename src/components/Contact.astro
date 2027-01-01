@@ -1,0 +1,22 @@
+<footer class="band foot" id="contacto"><div class="wrap">
+<div><h2>Reservá directo con los dueños</h2>
+<p>Escribile a Nicolás por WhatsApp: te responde con disponibilidad, precio y cómo llegar.</p>
+<p style="margin-top:14px"><a class="phone" href="tel:+5492616952628">+54 9 261 695-2628</a><button type="button" class="copyb" id="copy">Copiar número</button></p>
+<p>Mail: <a href="mailto:Martinezlopezinmo@gmail.com" style="color:#fff">Martinezlopezinmo@gmail.com</a></p></div>
+<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+<a class="btn wa" href="https://wa.me/5492616952628?text=Hola%20Nicol%C3%A1s%2C%20quiero%20consultar%20disponibilidad%20en%20Paso%20de%20los%20Andes%201450" rel="noopener" target="_blank">WhatsApp: consultar disponibilidad</a>
+<a class="btn bk" href="https://www.booking.com/hotel/ar/depas-paso-de-los-andes.es.html" rel="noopener" style="color:#fff" target="_blank">Reservar en Booking.com</a>
+<p>Paso de los Andes 1450, Ciudad de Mendoza, Argentina</p></div>
+<p class="legal">Paso de los Andes 1450 · Mendoza Suites. Puntajes y comentarios tomados del aviso en Booking.com (diciembre 2026).</p>
+</div></footer>
+<script>
+const copyButton = document.getElementById('copy');
+if (copyButton) copyButton.addEventListener('click', async () => {
+  const number = '+5492616952628';
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(number); copyButton.textContent = '¡Copiado!'; }
+    else { const input = document.createElement('textarea'); input.value = number; input.readOnly = true; input.style.position = 'fixed'; input.style.left = '-9999px'; document.body.append(input); input.select(); const ok = document.execCommand('copy'); input.remove(); copyButton.textContent = ok ? '¡Copiado!' : number; }
+  } catch { copyButton.textContent = number; }
+  window.setTimeout(() => { copyButton.textContent = 'Copiar número'; }, 2500);
+});
+</script>

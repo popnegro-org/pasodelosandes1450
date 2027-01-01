@@ -1,0 +1,26 @@
+---
+import '../styles/global.css';
+const { title = 'Paso de los Andes 1450 | Mendoza Suites', description = 'Departamentos y estudios en Mendoza, con jardín y cochera privada gratis, a una cuadra del Parque General San Martín. Consultas directas por WhatsApp.' } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#23402b" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content="Departamentos y estudios con jardín y cochera en la 5ª Sección de Mendoza." />
+    <meta property="og:image" content="/images/casa_palmera.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <slot />
+  </body>
+</html>
